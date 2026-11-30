@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-primary: #09294A;
+  --color-navy-onyx: #06182B;
+  --color-navy-midnight: #0B1E35;
+  --color-navy-dark: #0B2340;
+  --color-gold-primary: #B58B43;
+  --color-gold-champagne: #D5BC8C;
+  --color-gold-soft: #E9DFC9;
+  --color-ivory: #F8F7F3;
+  --color-white-pure: #FFFFFF;
+  --color-white-off: #F8F7F3;
+  --color-grey-light: #EEF1F4;
+  --color-grey-soft: #EEF1F4;
+  --color-text-slate: #657184;
+  --color-text-dark: #172334;
+
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #FFFFFF;
+    color: #172334;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #E9DFC9;
+    color: #06182B;
+  }
+
+  :focus-visible {
+    outline: 2px solid #B58B43;
+    outline-offset: 3px;
+  }
+}
+
+.font-display-hero {
+  font-family: var(--font-serif);
+  font-size: clamp(2.35rem, 4.4vw, 4.15rem);
+  line-height: 1.09;
+  letter-spacing: -0.02em;
+}
+
+.font-display-page {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 3.6vw, 3.45rem);
+  line-height: 1.12;
+  letter-spacing: -0.018em;
+}
+
+.font-display-section {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 2.8vw, 2.75rem);
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
