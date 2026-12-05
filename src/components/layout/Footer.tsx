@@ -28,6 +28,9 @@ export function Footer() {
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-gold-soft/75">
               {companyContent.footer.description}
             </p>
+            <p className="mt-5 text-sm text-gold-champagne">
+              {companyContent.contactDetails.branches.map((b) => b.name).join(" · ")}
+            </p>
             {socialLinks.length > 0 && (
               <div className="mt-6 flex flex-wrap items-center gap-4">
                 {socialLinks.map((social) => (

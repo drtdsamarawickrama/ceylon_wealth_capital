@@ -22,7 +22,6 @@ export function getMainNavigation(): NavItem[] {
         { label: "Our Vision", href: "/vision" },
         { label: "Our Mission", href: "/mission" },
         { label: "Our Values", href: "/our-values" },
-        { label: "Our Approach", href: "/our-approach" },
       ],
     },
     {
@@ -30,7 +29,6 @@ export function getMainNavigation(): NavItem[] {
       href: "/services",
       children: serviceChildren,
     },
-    { label: "Insights", href: "/insights" },
     { label: "Contact Us", href: "/contact" },
   ];
 }
@@ -39,7 +37,6 @@ export const footerNavigation = {
   quickLinks: [
     { label: "Home", href: "/" },
     { label: "Services", href: "/services" },
-    { label: "Insights", href: "/insights" },
     { label: "Contact Us", href: "/contact" },
   ],
   companyLinks: [
@@ -47,7 +44,6 @@ export const footerNavigation = {
     { label: "Our Vision", href: "/vision" },
     { label: "Our Mission", href: "/mission" },
     { label: "Our Values", href: "/our-values" },
-    { label: "Our Approach", href: "/our-approach" },
   ],
   legalLinks: [
     { label: "Privacy Policy", href: "/privacy-policy" },

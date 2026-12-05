@@ -137,9 +137,14 @@ export default function ContactPage() {
                       )}
                     </dl>
                   ) : (
-                    <p className="mt-4 text-sm leading-relaxed text-gold-soft/75">
-                      Official telephone, email, and office address details will be published here once formally confirmed by Ceylon Wealth Capital (Pvt) Ltd.
-                    </p>
+                    <div className="mt-4">
+                      <p className="text-sm text-gold-soft/75">Visit us at one of our branches:</p>
+                      <ul className="mt-3 grid grid-cols-2 gap-2 text-sm text-white-pure">
+                        {contactDetails.branches.map((b) => (
+                          <li key={b.name}>{b.name} <span className="text-gold-soft/70">· {b.si}</span></li>
+                        ))}
+                      </ul>
+                    </div>
                   )}
 
                   {contactDetails.socialLinks.length > 0 && (

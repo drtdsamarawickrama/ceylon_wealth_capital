@@ -9,7 +9,7 @@ import { buildPageMetadata } from "@/lib/metadata";
 export const metadata = buildPageMetadata({
   title: "Our Values",
   description:
-    "Explore the conceptual corporate values of integrity, transparency, responsibility, professionalism, and long-term perspective.",
+    "The core values of Ceylon Wealth Capital: trust, transparency, accessibility, responsibility and commitment.",
   path: "/our-values",
 });
 
@@ -65,14 +65,14 @@ export default function OurValuesPage() {
           <div className="mt-16 flex flex-col items-start justify-between gap-6 border border-grey-light bg-ivory p-8 sm:flex-row sm:items-center sm:p-12">
             <div>
               <h3 className="font-serif text-2xl font-medium text-navy-primary">
-                Continue Exploring Our Corporate Identity
+                Continue Exploring
               </h3>
               <p className="mt-2 text-sm text-text-slate sm:text-base">
-                Learn how these principles inform our broader corporate approach.
+                See how these values shape the services we offer.
               </p>
             </div>
             <div className="flex flex-wrap gap-4">
-              <PrimaryButton href="/our-approach">Our Approach</PrimaryButton>
+              <PrimaryButton href="/services">Our Services</PrimaryButton>
               <SecondaryButton href="/contact">Contact Us</SecondaryButton>
             </div>
           </div>

@@ -37,7 +37,7 @@ export default function VisionPage() {
         <Container size="narrow">
           <Reveal className="border-y border-gold-primary/40 py-14 text-center sm:py-20">
             <p className="text-xs font-medium uppercase tracking-[0.24em] text-gold-primary">
-              Proposed Vision Statement
+              Our Vision
             </p>
             <blockquote className="mt-7 font-serif text-2xl font-medium italic leading-[1.38] text-navy-primary sm:text-4xl lg:text-[2.6rem]">
               &ldquo;{vision.statement}&rdquo;
@@ -63,7 +63,7 @@ export default function VisionPage() {
 
             <Reveal delay={0.1} className="lg:col-span-5">
               <SectionHeading
-                eyebrow="Long-Term Outlook"
+                eyebrow="Looking ahead"
                 title={vision.supportingTitle}
               />
               <div className="mt-7 space-y-5 text-base leading-relaxed text-text-slate sm:text-[1.0625rem]">

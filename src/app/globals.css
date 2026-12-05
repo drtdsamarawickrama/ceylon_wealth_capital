@@ -16,8 +16,14 @@
   --color-text-slate: #657184;
   --color-text-dark: #172334;
 
-  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-paddy: #1E5B3A;
+  --color-paddy-deep: #123D27;
+  --color-leaf: #5E9B4B;
+  --color-paper: #FAF7EE;
+  --color-sign: #0F6A3C;
+
+  --font-serif: var(--font-playfair), var(--font-sinhala), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-dm-sans), var(--font-sinhala), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 @layer base {
@@ -69,5 +75,28 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+.font-sinhala-display {
+  font-family: var(--font-sinhala), var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 6vw, 5.2rem);
+  line-height: 1.18;
+}
+
+@keyframes road-dash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+.road-dash {
+  animation: road-dash 3s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .road-dash {
+    animation: none;
   }
 }

@@ -35,7 +35,7 @@ export default function AboutPage() {
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-5">
               <SectionHeading
-                eyebrow="Corporate Profile"
+                eyebrow="Who we are"
                 title={about.whoWeAreTitle}
               />
               <div className="mt-7 space-y-5 text-base leading-relaxed text-text-slate sm:text-[1.0625rem]">
@@ -66,7 +66,7 @@ export default function AboutPage() {
           <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-5">
               <SectionHeading
-                eyebrow="Philosophy"
+                eyebrow="Branches"
                 title={about.philosophyTitle}
               />
               <div className="mt-7 space-y-5 text-base leading-relaxed text-text-slate">
@@ -81,7 +81,7 @@ export default function AboutPage() {
               className="border-t border-gold-primary/40 pt-8 lg:col-span-7 lg:border-l lg:border-t-0 lg:pl-14 lg:pt-0"
             >
               <SectionHeading
-                eyebrow="Stewardship"
+                eyebrow="Commitment"
                 title={about.commitmentTitle}
               />
               <div className="mt-7 space-y-5 text-base leading-relaxed text-text-slate sm:text-lg">
@@ -119,14 +119,14 @@ export default function AboutPage() {
 
             <Reveal delay={0.1} className="lg:col-span-7">
               <SectionHeading
-                eyebrow="Brand Identity"
-                title="Heritage, Discipline, and Forward Momentum."
-                description="Our official emblem pairs deep navy—representing institutional stability and trust—with warm gold accents symbolising clarity of purpose and measured growth."
+                eyebrow="Our promise"
+                title="Your Financial Partner. Your Growth. Our Commitment."
+                description="Financial Solutions. Brighter Futures."
                 theme="dark"
               />
               <div className="mt-10">
-                <GoldButton href="/our-approach">
-                  Explore Our Approach
+                <GoldButton href="/services">
+                  Explore Our Services
                 </GoldButton>
               </div>
             </Reveal>

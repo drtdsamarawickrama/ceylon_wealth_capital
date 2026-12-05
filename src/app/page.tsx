@@ -1,22 +1,12 @@
-import { BookOpen, Briefcase } from "lucide-react";
+import Image from "next/image";
 import { HomeHero } from "@/components/sections/HomeHero";
-import { CTASection } from "@/components/sections/CTASection";
+import { WhoWeServe } from "@/components/sections/WhoWeServe";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { SectionDivider } from "@/components/ui/SectionDivider";
-import {
-  GoldButton,
-  SecondaryButton,
-  TextLinkButton,
-} from "@/components/ui/Buttons";
-import { ImageComposition } from "@/components/ui/ImageComposition";
-import { EmptyState } from "@/components/ui/EmptyState";
 import { Reveal } from "@/components/ui/Reveal";
+import { PrimaryButton, SecondaryButton } from "@/components/ui/Buttons";
 import { ServiceCard } from "@/components/cards/ServiceCard";
-import { InsightCard } from "@/components/cards/InsightCard";
 import { companyContent } from "@/content/company";
 import { getPublishedServices } from "@/content/services";
-import { getPublishedInsights } from "@/content/insights";
 import { buildPageMetadata } from "@/lib/metadata";
 
 export const metadata = buildPageMetadata({
@@ -25,307 +15,203 @@ export const metadata = buildPageMetadata({
   path: "/",
 });
 
+const gallery = [
+  { src: "/images/village/02_rice_paddy_landscape.jpg", alt: "Paddy fields at sunrise with palm trees and hills", cls: "col-span-2 row-span-2" },
+  { src: "/images/village/04_rural_village.jpg", alt: "A village lane with a tiled-roof house and a white stupa beyond", cls: "" },
+  { src: "/images/village/12_planting_seedling.jpg", alt: "Hands holding a young seedling in soil", cls: "" },
+  { src: "/images/village/10_rural_reservoir_landscape.jpg", alt: "A village reservoir surrounded by forest and hills", cls: "col-span-2" },
+  { src: "/images/village/13_sri_lanka_countryside.jpg", alt: "A red three-wheeler on a country road beside a Sri Lanka signboard", cls: "" },
+  { src: "/images/village/11_community_farmers.jpg", alt: "Farmers working together in a vegetable plot", cls: "" },
+];
+
 export default function HomePage() {
-  const publishedServices = getPublishedServices().slice(0, 3);
-  const publishedInsights = getPublishedInsights().slice(0, 3);
+  const services = getPublishedServices();
 
   return (
     <>
-      {/* Section A — Hero */}
       <HomeHero />
 
-      {/* Section B — Company Introduction (Warm Ivory Editorial Split) */}
-      <section className="bg-ivory py-24 sm:py-32">
+      {/* About intro */}
+      <section className="bg-white-pure py-20 sm:py-28">
         <Container>
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-            <Reveal className="lg:col-span-5">
-              <SectionHeading
-                eyebrow={companyContent.homeIntro.eyebrow}
-                title={companyContent.homeIntro.heading}
-              />
-              <div className="mt-7 space-y-5 text-base leading-relaxed text-text-slate sm:text-[1.0625rem]">
-                {companyContent.homeIntro.paragraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
+            <Reveal className="lg:col-span-6">
+              <h2 className="font-display-section font-medium text-paddy-deep">
+                {companyContent.homeIntro.heading}
+              </h2>
+              <div className="mt-6 space-y-5 text-base leading-relaxed text-text-slate sm:text-lg">
+                {companyContent.homeIntro.paragraphs.map((t) => (
+                  <p key={t}>{t}</p>
                 ))}
               </div>
-              <div className="mt-10">
-                <TextLinkButton href={companyContent.homeIntro.ctaHref}>
+              <div className="mt-9">
+                <SecondaryButton href={companyContent.homeIntro.ctaHref} showArrow>
                   {companyContent.homeIntro.ctaLabel}
-                </TextLinkButton>
+                </SecondaryButton>
               </div>
             </Reveal>
-
-            <Reveal delay={0.1} className="lg:col-span-7">
-              <ImageComposition
-                src={companyContent.homeIntro.image}
-                alt={companyContent.homeIntro.imageAlt}
-                aspect="landscape"
-              />
+            <Reveal delay={0.1} className="lg:col-span-6">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-paddy-deep">
+                <Image src={companyContent.homeIntro.image} alt={companyContent.homeIntro.imageAlt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+              </div>
             </Reveal>
           </div>
         </Container>
       </section>
 
-      <Container>
-        <SectionDivider variant="gold" />
-      </Container>
-
-      {/* Section C — Brand Philosophy (Pure White Numbered Editorial Rows) */}
-      <section className="bg-white-pure py-24 sm:py-32">
+      {/* Who we serve — road-sign selector */}
+      <section className="bg-paper py-20 sm:py-28">
         <Container>
           <Reveal>
-            <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-              <div className="lg:col-span-8">
-                <SectionHeading
-                  eyebrow={companyContent.brandPhilosophy.eyebrow}
-                  title={companyContent.brandPhilosophy.heading}
-                  description={companyContent.brandPhilosophy.intro}
-                />
-              </div>
-              <div className="lg:col-span-4 lg:text-right">
-                <p className="text-xs tracking-wide text-text-slate">
-                  {companyContent.brandPhilosophy.draftNote}
-                </p>
-              </div>
+            <h2 className="font-display-section max-w-2xl font-medium text-paddy-deep">
+              Which loan is right for you?
+            </h2>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-text-slate sm:text-lg">
+              Choose who you are, and see the service that fits. All services are subject to eligibility criteria and lending terms.
+            </p>
+          </Reveal>
+          <div className="mt-12">
+            <WhoWeServe />
+          </div>
+        </Container>
+      </section>
+
+      {/* Services */}
+      <section className="bg-white-pure py-20 sm:py-28">
+        <Container>
+          <Reveal>
+            <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+              <h2 className="font-display-section max-w-xl font-medium text-paddy-deep">
+                Our services
+              </h2>
+              <SecondaryButton href="/services" showArrow>
+                See all services
+              </SecondaryButton>
             </div>
           </Reveal>
-
-          <div className="mt-16 divide-y divide-grey-light border-y border-grey-light">
-            {companyContent.brandPhilosophy.pillars.map((pillar, index) => (
-              <Reveal key={pillar.id} delay={index * 0.06}>
-                <div className="grid gap-6 py-10 sm:py-12 lg:grid-cols-12 lg:items-baseline lg:gap-10">
-                  <div className="flex items-baseline gap-6 lg:col-span-4">
-                    <span className="font-serif text-2xl text-gold-primary">
-                      {pillar.number}
-                    </span>
-                    <h3 className="font-serif text-2xl font-medium text-navy-primary sm:text-3xl">
-                      {pillar.title}
-                    </h3>
-                  </div>
-                  <div className="lg:col-span-3">
-                    <p className="text-xs font-medium uppercase tracking-[0.16em] text-navy-primary">
-                      {pillar.summary}
-                    </p>
-                  </div>
-                  <div className="lg:col-span-5">
-                    <p className="max-w-xl text-base leading-relaxed text-text-slate">
-                      {pillar.description}
-                    </p>
-                  </div>
-                </div>
+          <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {services.map((service, i) => (
+              <Reveal key={service.id} delay={(i % 3) * 0.06}>
+                <ServiceCard service={service} />
               </Reveal>
             ))}
           </div>
         </Container>
       </section>
 
-      {/* Section D — Our Approach (Midnight Navy Architectural Split) */}
-      <section className="bg-navy-midnight py-24 text-white-pure sm:py-32">
-        <Container>
-          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-            <Reveal className="order-2 lg:order-1 lg:col-span-7">
-              <ImageComposition
-                src={companyContent.approachPreview.image}
-                alt={companyContent.approachPreview.imageAlt}
-                aspect="wide"
-              />
-            </Reveal>
-
-            <Reveal delay={0.1} className="order-1 lg:order-2 lg:col-span-5">
-              <SectionHeading
-                eyebrow={companyContent.approachPreview.eyebrow}
-                title={companyContent.approachPreview.heading}
-                description={companyContent.approachPreview.description}
-                theme="dark"
-              />
-              <div className="mt-10">
-                <GoldButton href={companyContent.approachPreview.ctaHref}>
-                  {companyContent.approachPreview.ctaLabel}
-                </GoldButton>
-              </div>
-            </Reveal>
-          </div>
-        </Container>
-      </section>
-
-      {/* Section E — Our Services (Warm Ivory Portfolio Overview) */}
-      <section className="bg-ivory py-24 sm:py-32">
+      {/* Branch network — four stops on one road */}
+      <section className="relative overflow-hidden bg-paddy-deep py-20 text-white-pure sm:py-28">
         <Container>
           <Reveal>
-            <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-              <SectionHeading
-                eyebrow="Our Services"
-                title="Structured Capabilities, Published Only Upon Verification."
-                description="Official service mandates are published exclusively once formally confirmed and approved by Ceylon Wealth Capital (Pvt) Ltd."
-              />
-              <SecondaryButton href="/services" showArrow>
-                Explore Our Services
-              </SecondaryButton>
-            </div>
+            <h2 className="font-display-section max-w-xl font-medium">
+              Four branches, close to the communities we serve.
+            </h2>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-white-pure/80 sm:text-lg">
+              Our branch network helps us stay connected with local communities and makes it easier to reach our team.
+            </p>
           </Reveal>
-
-          <div className="mt-14">
-            {publishedServices.length > 0 ? (
-              <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-                {publishedServices.map((service) => (
-                  <ServiceCard key={service.id} service={service} />
-                ))}
-              </div>
-            ) : (
-              <EmptyState
-                eyebrow="Services Registry"
-                title="Official Service Offerings Are Currently Being Finalised"
-                description="Ceylon Wealth Capital (Pvt) Ltd. publishes service mandates only after formal verification and corporate approval. For corporate enquiries in the interim, please connect with our team."
-                icon={Briefcase}
-                primaryCta={{ label: "Explore Services Page", href: "/services" }}
-                secondaryCta={{ label: "Contact Us", href: "/contact" }}
-              />
-            )}
-          </div>
-        </Container>
-      </section>
-
-      {/* Section F — Vision & Mission (Contrasting Light & Dark Split) */}
-      <section className="border-y border-grey-light bg-white-pure py-24 sm:py-32">
-        <Container>
-          <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
-            <Reveal className="flex flex-col justify-between border border-grey-light bg-ivory p-9 sm:p-14">
-              <div>
-                <div className="mb-5 flex items-center gap-3">
-                  <span aria-hidden="true" className="h-px w-8 bg-gold-primary" />
-                  <span className="text-xs font-medium uppercase tracking-[0.22em] text-gold-primary">
-                    {companyContent.vision.eyebrow}
-                  </span>
-                </div>
-                <h2 className="font-serif text-3xl font-medium text-navy-primary sm:text-[2.15rem]">
-                  A Forward-Looking Horizon
-                </h2>
-                <p className="mt-6 font-serif text-lg italic leading-relaxed text-navy-dark sm:text-xl">
-                  &ldquo;{companyContent.vision.statement}&rdquo;
-                </p>
-                <p className="mt-5 text-xs tracking-wide text-text-slate">
-                  {companyContent.vision.statementLabel}
-                </p>
-              </div>
-              <div className="mt-10 border-t border-grey-light pt-6">
-                <TextLinkButton href="/vision">Read Our Vision</TextLinkButton>
-              </div>
-            </Reveal>
-
-            <Reveal
-              delay={0.1}
-              className="flex flex-col justify-between border border-gold-primary/25 bg-navy-onyx p-9 text-white-pure sm:p-14"
+          <div className="relative mt-16">
+            <svg
+              aria-hidden="true"
+              className="absolute left-0 top-[9px] hidden h-4 w-full lg:block"
+              preserveAspectRatio="none"
+              viewBox="0 0 100 2"
             >
-              <div>
-                <div className="mb-5 flex items-center gap-3">
-                  <span aria-hidden="true" className="h-px w-8 bg-gold-primary" />
-                  <span className="text-xs font-medium uppercase tracking-[0.22em] text-gold-champagne">
-                    {companyContent.mission.eyebrow}
-                  </span>
-                </div>
-                <h2 className="font-serif text-3xl font-medium text-white-pure sm:text-[2.15rem]">
-                  Principled Purpose
-                </h2>
-                <p className="mt-6 font-serif text-lg italic leading-relaxed text-gold-soft sm:text-xl">
-                  &ldquo;{companyContent.mission.statement}&rdquo;
-                </p>
-                <p className="mt-5 text-xs tracking-wide text-gold-champagne/75">
-                  {companyContent.mission.statementLabel}
-                </p>
-              </div>
-              <div className="mt-10 border-t border-white-pure/10 pt-6">
-                <TextLinkButton href="/mission" theme="dark">
-                  Read Our Mission
-                </TextLinkButton>
-              </div>
-            </Reveal>
-          </div>
-        </Container>
-      </section>
-
-      {/* Section G — Why Ceylon Wealth Capital (Borderless Typographic Grid) */}
-      <section className="bg-white-pure py-24 sm:py-32">
-        <Container>
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-            <Reveal className="lg:col-span-5">
-              <SectionHeading
-                eyebrow={companyContent.whyCwc.eyebrow}
-                title={companyContent.whyCwc.heading}
-                description={companyContent.whyCwc.intro}
+              <line
+                x1="0" y1="1" x2="100" y2="1"
+                stroke="#D5BC8C" strokeWidth="2" strokeDasharray="8 8"
+                vectorEffect="non-scaling-stroke"
+                className="road-dash"
               />
-              <div className="mt-9">
-                <TextLinkButton href="/our-values">
-                  Explore Our Values
-                </TextLinkButton>
-              </div>
-            </Reveal>
-
-            <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:col-span-7">
-              {companyContent.whyCwc.points.map((point, index) => (
-                <Reveal
-                  key={point.title}
-                  delay={index * 0.06}
-                  className="border-t border-gold-primary/45 pt-6"
-                >
-                  <span className="font-serif text-xs tracking-[0.22em] text-gold-primary">
-                    0{index + 1}
-                  </span>
-                  <h3 className="mt-3 font-serif text-xl font-medium text-navy-primary sm:text-2xl">
-                    {point.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-text-slate sm:text-base">
-                    {point.description}
-                  </p>
+            </svg>
+            <ul className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+              {companyContent.contactDetails.branches.map((b, i) => (
+                <Reveal key={b.name} delay={i * 0.08}>
+                  <li>
+                    <span className="relative z-10 block h-5 w-5 rounded-full border-4 border-gold-champagne bg-paddy-deep" aria-hidden="true" />
+                    <h3 className="mt-5 font-serif text-3xl">{b.name}</h3>
+                    <p className="mt-1 text-lg text-gold-champagne">{b.si}</p>
+                  </li>
                 </Reveal>
               ))}
-            </div>
+            </ul>
           </div>
         </Container>
       </section>
 
-      <Container>
-        <SectionDivider />
-      </Container>
-
-      {/* Section H — Insights (Editorial Publication Preview) */}
-      <section className="bg-ivory py-24 sm:py-32">
+      {/* Core values */}
+      <section className="bg-white-pure py-20 sm:py-28">
         <Container>
-          <Reveal>
-            <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-              <SectionHeading
-                eyebrow="Insights"
-                title="Perspectives & Corporate Updates"
-                description="Editorial perspectives and official announcements from Ceylon Wealth Capital (Pvt) Ltd."
-              />
-              <SecondaryButton href="/insights" showArrow>
-                Explore Insights
-              </SecondaryButton>
-            </div>
-          </Reveal>
+          <div className="grid gap-12 lg:grid-cols-12">
+            <Reveal className="lg:col-span-4">
+              <h2 className="font-display-section font-medium text-paddy-deep">Our core values</h2>
+              <p className="mt-4 text-base leading-relaxed text-text-slate sm:text-lg">
+                Your Financial Partner. Your Growth. Our Commitment.
+              </p>
+            </Reveal>
+            <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-8">
+              {companyContent.values.items.map((v, i) => (
+                <Reveal key={v.id} delay={(i % 2) * 0.06} className="border-t-2 border-leaf/60 pt-4">
+                  <dt className="font-serif text-2xl text-paddy-deep">{v.title}</dt>
+                  <dd className="mt-2 text-base leading-relaxed text-text-slate">{v.description}</dd>
+                </Reveal>
+              ))}
+            </dl>
+          </div>
+        </Container>
+      </section>
 
-          <div className="mt-14">
-            {publishedInsights.length > 0 ? (
-              <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-                {publishedInsights.map((article) => (
-                  <InsightCard key={article.id} article={article} />
+      {/* Rooted in the village — photo mosaic */}
+      <section className="bg-paper py-20 sm:py-28">
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+            <Reveal className="lg:col-span-4">
+              <h2 className="font-display-section font-medium text-paddy-deep">
+                Rooted where the rice grows.
+              </h2>
+              <p className="mt-5 text-base leading-relaxed text-text-slate sm:text-lg">
+                Paddy fields, tea hills, village lanes and reservoirs: this is the Sri Lanka
+                we serve, from Badulla to Bandarawela.
+              </p>
+            </Reveal>
+            <Reveal delay={0.1} className="lg:col-span-8">
+              <div className="grid auto-rows-[120px] grid-cols-4 gap-3 sm:auto-rows-[150px]">
+                {gallery.map((g) => (
+                  <div key={g.src} className={`relative overflow-hidden rounded-xl bg-paddy-deep ${g.cls}`}>
+                    <Image src={g.src} alt={g.alt} fill sizes="(min-width: 1024px) 30vw, 50vw" className="object-cover" />
+                  </div>
                 ))}
               </div>
-            ) : (
-              <EmptyState
-                eyebrow="Editorial Desk"
-                title="No Published Insights Yet"
-                description="Ceylon Wealth Capital (Pvt) Ltd. publishes editorial perspectives and corporate updates only after formal review and approval. Please check back as our publication schedule begins."
-                icon={BookOpen}
-                primaryCta={{ label: "Visit Insights", href: "/insights" }}
-                secondaryCta={{ label: "About Us", href: "/about" }}
-              />
-            )}
+            </Reveal>
           </div>
         </Container>
       </section>
 
-      {/* Section I — Contact CTA */}
-      <CTASection />
+      {/* CTA */}
+      <section className="relative overflow-hidden bg-paddy-deep text-white-pure">
+        <div className="grid lg:grid-cols-2">
+          <div className="flex flex-col justify-center px-5 py-20 sm:px-12 lg:px-16 xl:px-24">
+            <h2 className="font-display-section font-medium">Your Financial Partner.</h2>
+            <p className="mt-3 text-xl text-gold-champagne">Your Growth. Our Commitment.</p>
+            <p className="mt-5 max-w-md text-base leading-relaxed text-white-pure/85">
+              Talk to our team about Auto Loans, Micro Loans or Daily Loans.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-4">
+              <PrimaryButton href="/contact" theme="dark">Apply Now</PrimaryButton>
+              <SecondaryButton href="/about" theme="dark">About us</SecondaryButton>
+            </div>
+          </div>
+          <div className="relative min-h-[320px]">
+            <Image
+              src="/images/village/06_farming_family.jpg"
+              alt="A smiling Sri Lankan family standing together in a green field"
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+        </div>
+      </section>
     </>
   );
 }

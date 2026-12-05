@@ -11,7 +11,7 @@ import { buildPageMetadata } from "@/lib/metadata";
 export const metadata = buildPageMetadata({
   title: "Our Services",
   description:
-    "Explore approved corporate services from Ceylon Wealth Capital (Pvt) Ltd., published upon formal verification.",
+    "Auto Loans, Micro Loans and Daily Loans from Ceylon Wealth Capital (Pvt) Ltd.",
   path: "/services",
 });
 
@@ -23,17 +23,17 @@ export default function ServicesPage() {
     <>
       <PageHero
         eyebrow="Our Services"
-        title="Structured Capabilities, Published With Integrity."
-        description="Ceylon Wealth Capital (Pvt) Ltd. publishes service offerings exclusively once they are formally confirmed and approved."
+        title="Our Main Services"
+        description="Auto Loans, Micro Loans and Daily Loans, designed to respond to different customer requirements."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
       />
 
       <section className="bg-white-pure py-20 sm:py-28">
         <Container>
           <SectionHeading
-            eyebrow="Services Overview"
-            title="Approved Offerings"
-            description="Each service mandate listed here undergoes formal internal review prior to publication."
+            eyebrow="Services"
+            title="How we can help"
+            description="All services are subject to applicable eligibility criteria and lending terms."
           />
 
           {categories.length > 0 && (
@@ -64,8 +64,8 @@ export default function ServicesPage() {
                 icon={Briefcase}
                 primaryCta={{ label: "Contact Our Team", href: "/contact" }}
                 secondaryCta={{
-                  label: "Explore Our Approach",
-                  href: "/our-approach",
+                  label: "About Us",
+                  href: "/about",
                 }}
               />
             )}

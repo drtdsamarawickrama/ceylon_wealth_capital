@@ -40,7 +40,7 @@ export default function MissionPage() {
                 <div className="mb-5 flex items-center gap-3">
                   <span aria-hidden="true" className="h-px w-8 bg-gold-primary" />
                   <span className="text-xs font-medium uppercase tracking-[0.22em] text-gold-champagne">
-                    Proposed Mission Statement
+                    Our Mission
                   </span>
                 </div>
                 <blockquote className="mt-6 font-serif text-2xl font-medium leading-[1.4] text-white-pure sm:text-3xl">
@@ -57,7 +57,7 @@ export default function MissionPage() {
               className="flex flex-col justify-center lg:col-span-7"
             >
               <SectionHeading
-                eyebrow="Corporate Purpose"
+                eyebrow="In practice"
                 title={mission.purposeTitle}
               />
               <div className="mt-7 space-y-5 text-base leading-relaxed text-text-slate sm:text-[1.0625rem]">
@@ -70,28 +70,28 @@ export default function MissionPage() {
                 <div>
                   <span className="font-serif text-sm text-gold-primary">01</span>
                   <h3 className="mt-2 font-serif text-lg font-medium text-navy-primary">
-                    Integrity
+                    Customer-focused
                   </h3>
                   <p className="mt-1.5 text-sm text-text-slate">
-                    Principled conduct across every interaction.
+                    Services built around what customers need.
                   </p>
                 </div>
                 <div>
                   <span className="font-serif text-sm text-gold-primary">02</span>
                   <h3 className="mt-2 font-serif text-lg font-medium text-navy-primary">
-                    Discipline
+                    Responsible lending
                   </h3>
                   <p className="mt-1.5 text-sm text-text-slate">
-                    Measured evaluation over short-term noise.
+                    Encouraging informed decisions.
                   </p>
                 </div>
                 <div>
                   <span className="font-serif text-sm text-gold-primary">03</span>
                   <h3 className="mt-2 font-serif text-lg font-medium text-navy-primary">
-                    Transparency
+                    Clear communication
                   </h3>
                   <p className="mt-1.5 text-sm text-text-slate">
-                    Honest, verified corporate communication.
+                    Terms and services explained clearly.
                   </p>
                 </div>
               </div>
@@ -100,8 +100,8 @@ export default function MissionPage() {
                 <TextLinkButton href="/our-values">
                   Explore Our Values
                 </TextLinkButton>
-                <TextLinkButton href="/our-approach">
-                  Discover Our Approach
+                <TextLinkButton href="/services">
+                  Our Services
                 </TextLinkButton>
               </div>
             </Reveal>
