@@ -15,15 +15,6 @@ export const metadata = buildPageMetadata({
   path: "/",
 });
 
-const gallery = [
-  { src: "/images/village/02_rice_paddy_landscape.jpg", alt: "Paddy fields at sunrise with palm trees and hills", cls: "col-span-2 row-span-2" },
-  { src: "/images/village/04_rural_village.jpg", alt: "A village lane with a tiled-roof house and a white stupa beyond", cls: "" },
-  { src: "/images/village/12_planting_seedling.jpg", alt: "Hands holding a young seedling in soil", cls: "" },
-  { src: "/images/village/10_rural_reservoir_landscape.jpg", alt: "A village reservoir surrounded by forest and hills", cls: "col-span-2" },
-  { src: "/images/village/13_sri_lanka_countryside.jpg", alt: "A red three-wheeler on a country road beside a Sri Lanka signboard", cls: "" },
-  { src: "/images/village/11_community_farmers.jpg", alt: "Farmers working together in a vegetable plot", cls: "" },
-];
-
 export default function HomePage() {
   const services = getPublishedServices();
 
@@ -157,32 +148,6 @@ export default function HomePage() {
                 </Reveal>
               ))}
             </dl>
-          </div>
-        </Container>
-      </section>
-
-      {/* Rooted in the village — photo mosaic */}
-      <section className="bg-paper py-20 sm:py-28">
-        <Container>
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-            <Reveal className="lg:col-span-4">
-              <h2 className="font-display-section font-medium text-paddy-deep">
-                Rooted where the rice grows.
-              </h2>
-              <p className="mt-5 text-base leading-relaxed text-text-slate sm:text-lg">
-                Paddy fields, tea hills, village lanes and reservoirs: this is the Sri Lanka
-                we serve, from Badulla to Bandarawela.
-              </p>
-            </Reveal>
-            <Reveal delay={0.1} className="lg:col-span-8">
-              <div className="grid auto-rows-[120px] grid-cols-4 gap-3 sm:auto-rows-[150px]">
-                {gallery.map((g) => (
-                  <div key={g.src} className={`relative overflow-hidden rounded-xl bg-paddy-deep ${g.cls}`}>
-                    <Image src={g.src} alt={g.alt} fill sizes="(min-width: 1024px) 30vw, 50vw" className="object-cover" />
-                  </div>
-                ))}
-              </div>
-            </Reveal>
           </div>
         </Container>
       </section>

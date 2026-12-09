@@ -4,7 +4,7 @@ export const companyContent = {
   name: "Ceylon Wealth Capital (Pvt) Ltd.",
   shortName: "Ceylon Wealth Capital",
   tagline: "Financial Solutions. Brighter Futures.",
-  logoPath: "/images/cwc-logo1.png",
+  logoPath: "/images/cwc-logo.png",
 
   hero: {
     eyebrow: "Ceylon Wealth Capital (Pvt) Ltd.",
@@ -15,6 +15,30 @@ export const companyContent = {
     secondaryCta: { label: "Explore Our Services", href: "/services" },
     image: "/images/village/01_hero_sri_lankan_farming_family.jpg",
     imageAlt: "A Sri Lankan farming family tending young rice in a green paddy field",
+    // Hero slideshow. To use new high-resolution photos, drop them into
+    // public/images/hero/ (2560x1440 JPG) and list them here.
+    slides: [
+      {
+        src: "/images/village/01_hero_sri_lankan_farming_family.jpg",
+        alt: "A Sri Lankan farming family tending young rice in a green paddy field",
+        position: "70% center",
+      },
+      {
+        src: "/images/village/02_rice_paddy_landscape.jpg",
+        alt: "Green paddy fields at sunrise with palm trees and misty hills",
+        position: "center",
+      },
+      {
+        src: "/images/village/05_tea_plantation_worker.jpg",
+        alt: "A woman plucking tea leaves on a hillside plantation",
+        position: "75% center",
+      },
+      {
+        src: "/images/village/10_rural_reservoir_landscape.jpg",
+        alt: "A village reservoir surrounded by forest and hills",
+        position: "center",
+      },
+    ],
   },
 
   homeIntro: {
@@ -26,8 +50,8 @@ export const companyContent = {
     ],
     ctaLabel: "About Our Company",
     ctaHref: "/about",
-    image: "/images/village/04_rural_village.jpg",
-    imageAlt: "A village lane with a tiled-roof house and a white stupa beyond",
+    image: "/images/village/02_rice_paddy_landscape.jpg",
+    imageAlt: "Green paddy fields at sunrise with palm trees and misty hills",
   },
 
   vision: {

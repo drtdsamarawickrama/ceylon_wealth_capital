@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Container } from "@/components/ui/Container";
@@ -12,6 +12,14 @@ export function HomeHero() {
   const sectionRef = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { hero } = companyContent;
+  const slides = hero.slides;
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    if (reduce || slides.length < 2) return;
+    const id = setInterval(() => setActive((i) => (i + 1) % slides.length), 6500);
+    return () => clearInterval(id);
+  }, [reduce, slides.length]);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -37,14 +45,21 @@ export function HomeHero() {
         style={reduce ? undefined : { y: imageY }}
         className="absolute inset-0 will-change-transform"
       >
-        <Image
-          src={hero.image}
-          alt={hero.imageAlt}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[70%_center]"
-        />
+        {slides.map((slide, i) => (
+          <Image
+            key={slide.src}
+            src={slide.src}
+            alt={i === active ? slide.alt : ""}
+            aria-hidden={i === active ? undefined : true}
+            fill
+            priority={i === 0}
+            sizes="100vw"
+            style={{ objectPosition: slide.position }}
+            className={`object-cover transition-opacity duration-[1600ms] ease-in-out ${
+              i === active ? "opacity-100" : "opacity-0"
+            }`}
+          />
+        ))}
       </motion.div>
       <div
         aria-hidden="true"
@@ -81,6 +96,22 @@ export function HomeHero() {
             </SecondaryButton>
           </motion.div>
         </div>
+        {slides.length > 1 && (
+          <div className="mt-12 flex gap-2.5" role="group" aria-label="Hero images">
+            {slides.map((slide, i) => (
+              <button
+                key={slide.src}
+                type="button"
+                aria-label={`Show image ${i + 1}`}
+                aria-current={i === active}
+                onClick={() => setActive(i)}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  i === active ? "w-10 bg-gold-champagne" : "w-5 bg-white-pure/45 hover:bg-white-pure/70"
+                }`}
+              />
+            ))}
+          </div>
+        )}
       </Container>
     </section>
   );
