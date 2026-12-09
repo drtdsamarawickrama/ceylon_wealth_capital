@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import { DM_Sans, Noto_Sans_Sinhala, Playfair_Display } from "next/font/google";
+import { DM_Sans, Playfair_Display } from "next/font/google";
+import "@fontsource/noto-sans-sinhala/sinhala-400.css";
+import "@fontsource/noto-sans-sinhala/sinhala-500.css";
+import "@fontsource/noto-sans-sinhala/sinhala-700.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import {
@@ -23,12 +26,6 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
-const notoSinhala = Noto_Sans_Sinhala({
-  subsets: ["sinhala"],
-  weight: ["400", "500", "700"],
-  variable: "--font-sinhala",
-  display: "swap",
-});
 
 const siteUrl = getSiteUrl();
 
@@ -80,7 +77,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${playfair.variable} ${dmSans.variable} ${notoSinhala.variable}`}>
+    <html lang="en" className={`${playfair.variable} ${dmSans.variable}`}>
       <body className="flex min-h-screen flex-col bg-white-pure font-sans text-text-dark">
         <MotionProvider>
           <ScrollProgressBar />
