@@ -4,7 +4,7 @@ export const companyContent = {
   name: "Ceylon Wealth Capital (Pvt) Ltd.",
   shortName: "Ceylon Wealth Capital",
   tagline: "Financial Solutions. Brighter Futures.",
-  logoPath: "/images/cwc-logo.png",
+  logoPath: "/images/cwc-logo.png1.webp",
 
   hero: {
     eyebrow: "Ceylon Wealth Capital (Pvt) Ltd.",
