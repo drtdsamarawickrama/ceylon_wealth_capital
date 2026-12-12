@@ -73,7 +73,7 @@ export default async function ServiceDetailPage({
         ]}
       />
 
-      <section className="bg-white-pure py-20 sm:py-28">
+      <section className="bg-white-pure py-12 sm:py-16 lg:py-20">
         <Container>
           <div className="mb-10">
             <Link
@@ -134,7 +134,7 @@ export default async function ServiceDetailPage({
       </section>
 
       {relatedServices.length > 0 && (
-        <section className="border-t border-grey-light bg-white-off py-20 sm:py-24">
+        <section className="border-t border-grey-light bg-white-off py-12 sm:py-16 lg:py-20">
           <Container>
             <h2 className="font-serif text-3xl font-medium text-navy-primary">
               Related Services

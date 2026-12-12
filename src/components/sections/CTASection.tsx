@@ -22,7 +22,7 @@ export function CTASection({
   secondaryHref,
 }: CTASectionProps) {
   return (
-    <section className="relative overflow-hidden bg-navy-midnight py-20 text-white-pure sm:py-24 lg:py-28">
+    <section className="relative overflow-hidden bg-navy-midnight py-12 text-white-pure sm:py-14 lg:py-16">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_50%,rgba(181,139,67,0.12),transparent_50%)]"

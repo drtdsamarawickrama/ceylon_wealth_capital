@@ -32,7 +32,7 @@ export default function MissionPage() {
       />
 
       {/* Structured 12-Column Editorial Mission Split */}
-      <section className="bg-white-pure py-24 sm:py-32">
+      <section className="bg-white-pure py-14 sm:py-16 lg:py-20">
         <Container>
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
             <Reveal className="flex flex-col justify-between border border-gold-primary/30 bg-navy-onyx p-9 text-white-pure sm:p-14 lg:col-span-5">

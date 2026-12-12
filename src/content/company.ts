@@ -29,11 +29,6 @@ export const companyContent = {
         position: "center",
       },
       {
-        src: "/images/village/05_tea_plantation_worker.jpg",
-        alt: "A woman plucking tea leaves on a hillside plantation",
-        position: "75% center",
-      },
-      {
         src: "/images/village/10_rural_reservoir_landscape.jpg",
         alt: "A village reservoir surrounded by forest and hills",
         position: "center",
@@ -50,8 +45,8 @@ export const companyContent = {
     ],
     ctaLabel: "About Our Company",
     ctaHref: "/about",
-    image: "/images/village/02_rice_paddy_landscape.jpg",
-    imageAlt: "Green paddy fields at sunrise with palm trees and misty hills",
+    image: "/images/village/12_planting_seedling.jpg",
+    imageAlt: "Hands holding a young seedling in rich soil",
   },
 
   vision: {

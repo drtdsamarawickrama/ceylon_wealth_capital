@@ -26,7 +26,6 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
-
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {

@@ -16,13 +16,14 @@
   --color-text-slate: #657184;
   --color-text-dark: #172334;
 
+  --font-sinhala: "Noto Sans Sinhala";
+
   --color-paddy: #1E5B3A;
   --color-paddy-deep: #123D27;
   --color-leaf: #5E9B4B;
   --color-paper: #FAF7EE;
   --color-sign: #0F6A3C;
 
-  --font-sinhala: "Noto Sans Sinhala";
   --font-serif: var(--font-playfair), var(--font-sinhala), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-dm-sans), var(--font-sinhala), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
@@ -98,6 +99,57 @@
 
 @media (prefers-reduced-motion: reduce) {
   .road-dash {
+    animation: none;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 45s linear infinite;
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.09) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+.kenburns {
+  animation: kenburns 9s ease-out forwards;
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.floaty {
+  animation: floaty 6s ease-in-out infinite;
+}
+
+@keyframes sheen {
+  from {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  to {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .kenburns,
+  .floaty {
     animation: none;
   }
 }

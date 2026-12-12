@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { PageHero } from "@/components/sections/PageHero";
-import { CTASection } from "@/components/sections/CTASection";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SectionDivider } from "@/components/ui/SectionDivider";
@@ -30,7 +29,7 @@ export default function AboutPage() {
       />
 
       {/* Who We Are — Asymmetric 12-Column Editorial Profile */}
-      <section className="bg-white-pure py-24 sm:py-32">
+      <section className="bg-white-pure py-14 sm:py-16 lg:py-20">
         <Container>
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-5">
@@ -61,7 +60,7 @@ export default function AboutPage() {
       </Container>
 
       {/* Philosophy & Commitment — Asymmetric 5/7 Editorial Split on Warm Ivory */}
-      <section className="bg-ivory py-24 sm:py-32">
+      <section className="bg-ivory py-14 sm:py-16 lg:py-20">
         <Container>
           <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-5">
@@ -100,7 +99,7 @@ export default function AboutPage() {
       </section>
 
       {/* Brand Identity Showcase — Midnight Navy Plinth */}
-      <section className="bg-navy-onyx py-24 text-white-pure sm:py-32">
+      <section className="bg-navy-onyx py-14 text-white-pure sm:py-16 lg:py-20">
         <Container>
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <Reveal className="flex justify-center lg:col-span-5 lg:justify-start">
@@ -134,7 +133,6 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <CTASection />
     </>
   );
 }

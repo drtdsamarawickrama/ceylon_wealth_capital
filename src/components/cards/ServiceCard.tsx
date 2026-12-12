@@ -9,7 +9,7 @@ interface ServiceCardProps {
 
 export function ServiceCard({ service }: ServiceCardProps) {
   return (
-    <article className="group flex flex-col border border-grey-light bg-white-pure transition-all duration-500 ease-out hover:-translate-y-1 hover:border-gold-primary/60 hover:shadow-xl hover:shadow-navy-onyx/5">
+    <article className="group flex h-full flex-col border border-grey-light bg-white-pure transition-all duration-500 ease-out hover:-translate-y-1 hover:border-gold-primary/60 hover:shadow-xl hover:shadow-navy-onyx/5">
       <Link
         href={`/services/${service.slug}`}
         className="relative aspect-[16/10] w-full overflow-hidden bg-navy-onyx"

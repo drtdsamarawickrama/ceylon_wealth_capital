@@ -33,7 +33,7 @@ export default function ContactPage() {
       />
 
       {/* Dark & Light Split Composition */}
-      <section className="bg-ivory py-24 sm:py-32">
+      <section className="bg-ivory py-12 sm:py-16 lg:py-20">
         <Container>
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left 5 Columns — Deep Onyx Navy Corporate Panel */}

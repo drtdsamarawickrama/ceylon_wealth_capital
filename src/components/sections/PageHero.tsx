@@ -38,7 +38,7 @@ export function PageHero({
       className={
         compact
           ? "relative overflow-hidden bg-navy-onyx pb-12 pt-32 text-white-pure sm:pb-14 sm:pt-36"
-          : "relative overflow-hidden bg-navy-onyx pb-16 pt-36 text-white-pure sm:pb-20 sm:pt-44 lg:pb-24 lg:pt-48"
+          : "relative overflow-hidden bg-navy-onyx pb-12 pt-32 text-white-pure sm:pb-14 sm:pt-36 lg:pb-16 lg:pt-40"
       }
     >
       <div

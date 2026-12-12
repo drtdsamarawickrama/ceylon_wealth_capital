@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -45,14 +46,18 @@ const people = [
   },
 ];
 
-export function WhoWeServe() {
+export function WhoWeServe({ title, subtitle }: { title: string; subtitle: string }) {
   const [active, setActive] = useState(people[0].id);
   const current = people.find((p) => p.id === active) ?? people[0];
 
   return (
     <div className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-12">
-      {/* Road-sign style selector */}
+      {/* Heading + road-sign style selector */}
       <div className="lg:col-span-5">
+        <h2 className="font-display-section font-medium text-paddy-deep">{title}</h2>
+        <p className="mb-8 mt-3 max-w-xl text-base leading-relaxed text-text-slate sm:text-lg">
+          {subtitle}
+        </p>
         <div className="rounded-2xl bg-sign p-2 shadow-lg shadow-paddy-deep/20">
           <div className="rounded-xl border-2 border-white-pure/90 p-3 sm:p-4">
             <p className="px-2 pb-3 pt-1 text-2xl font-bold text-white-pure sm:text-3xl">
@@ -101,18 +106,36 @@ export function WhoWeServe() {
         aria-labelledby={`tab-${current.id}`}
         className="flex flex-col overflow-hidden rounded-2xl bg-white-pure shadow-md shadow-paddy-deep/10 lg:col-span-7"
       >
-        <div className="relative aspect-[4/3] w-full bg-paddy-deep sm:aspect-[16/10]">
-          <Image
-            key={current.id}
-            src={current.image}
-            alt={current.alt}
-            fill
-            sizes="(min-width: 1024px) 55vw, 100vw"
-            className="object-cover"
-          />
+        <div className="relative aspect-[4/3] w-full bg-paddy-deep lg:aspect-auto lg:min-h-[320px] lg:flex-1">
+          <AnimatePresence initial={false}>
+            <motion.div
+              key={current.id}
+              className="absolute inset-0"
+              initial={{ opacity: 0, scale: 1.06 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Image
+                src={current.image}
+                alt={current.alt}
+                fill
+                sizes="(min-width: 1024px) 55vw, 100vw"
+                className="object-cover object-[center_20%]"
+              />
+            </motion.div>
+          </AnimatePresence>
         </div>
-        <div className="flex flex-1 flex-col gap-5 p-7 sm:p-9">
-          <p className="max-w-lg text-lg leading-relaxed text-text-dark">{current.text}</p>
+        <div className="flex flex-col gap-5 p-6 sm:p-8">
+          <motion.p
+            key={current.id}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.15 }}
+            className="max-w-xl text-base leading-relaxed text-text-dark sm:text-lg"
+          >
+            {current.text}
+          </motion.p>
           <Link
             href={current.service.href}
             className="inline-flex w-fit items-center gap-2 rounded-full bg-paddy px-5 py-2.5 text-sm font-medium text-white-pure transition-colors hover:bg-paddy-deep"

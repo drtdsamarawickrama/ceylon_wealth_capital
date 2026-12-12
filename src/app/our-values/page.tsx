@@ -31,7 +31,7 @@ export default function OurValuesPage() {
       />
 
       {/* Editorial Numbered Values Ledger */}
-      <section className="bg-white-pure py-24 sm:py-32">
+      <section className="bg-white-pure py-14 sm:py-16 lg:py-20">
         <Container>
           <div className="divide-y divide-grey-light border-y border-grey-light">
             {values.items.map((value, index) => (

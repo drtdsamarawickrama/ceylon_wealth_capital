@@ -1,8 +1,12 @@
 import Image from "next/image";
+import { Eye, Handshake, MapPin, Scale, ShieldCheck, type LucideIcon } from "lucide-react";
 import { HomeHero } from "@/components/sections/HomeHero";
 import { WhoWeServe } from "@/components/sections/WhoWeServe";
+import { BranchRoad } from "@/components/sections/BranchRoad";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
+import { Marquee } from "@/components/ui/Marquee";
+import { WaveDivider } from "@/components/ui/WaveDivider";
 import { PrimaryButton, SecondaryButton } from "@/components/ui/Buttons";
 import { ServiceCard } from "@/components/cards/ServiceCard";
 import { companyContent } from "@/content/company";
@@ -15,35 +19,77 @@ export const metadata = buildPageMetadata({
   path: "/",
 });
 
+const valueIcons: Record<string, LucideIcon> = {
+  trust: ShieldCheck,
+  transparency: Eye,
+  accessibility: MapPin,
+  responsibility: Scale,
+  commitment: Handshake,
+};
+
+const ticker = [
+  "Auto Loans",
+  "Micro Loans",
+  "Daily Loans",
+  "Badulla",
+  "Welimada",
+  "Nuwara Eliya",
+  "Bandarawela",
+];
+
 export default function HomePage() {
   const services = getPublishedServices();
+  const { homeIntro, contactDetails, values } = companyContent;
 
   return (
     <>
       <HomeHero />
+      <Marquee items={ticker} />
 
-      {/* About intro */}
-      <section className="bg-white-pure py-20 sm:py-28">
+      {/* About intro — arch photo with floating inset */}
+      <section className="overflow-hidden bg-white-pure py-14 sm:py-16 lg:py-20">
         <Container>
-          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-6">
               <h2 className="font-display-section font-medium text-paddy-deep">
-                {companyContent.homeIntro.heading}
+                {homeIntro.heading}
               </h2>
               <div className="mt-6 space-y-5 text-base leading-relaxed text-text-slate sm:text-lg">
-                {companyContent.homeIntro.paragraphs.map((t) => (
+                {homeIntro.paragraphs.map((t) => (
                   <p key={t}>{t}</p>
                 ))}
               </div>
               <div className="mt-9">
-                <SecondaryButton href={companyContent.homeIntro.ctaHref} showArrow>
-                  {companyContent.homeIntro.ctaLabel}
+                <SecondaryButton href={homeIntro.ctaHref} showArrow>
+                  {homeIntro.ctaLabel}
                 </SecondaryButton>
               </div>
             </Reveal>
+
             <Reveal delay={0.1} className="lg:col-span-6">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-paddy-deep">
-                <Image src={companyContent.homeIntro.image} alt={companyContent.homeIntro.imageAlt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+              <div className="relative mx-auto w-full max-w-md pb-10 pl-6 sm:max-w-lg lg:max-w-none lg:pl-12">
+                <div
+                  aria-hidden="true"
+                  className="absolute right-0 top-6 h-full w-[88%] rounded-t-[999px] border-2 border-gold-champagne"
+                />
+                <div className="relative aspect-[4/5] w-[88%] overflow-hidden rounded-t-[999px] bg-paddy-deep shadow-xl shadow-paddy-deep/20 sm:aspect-[5/6]">
+                  <Image
+                    src={homeIntro.image}
+                    alt={homeIntro.imageAlt}
+                    fill
+                    sizes="(min-width: 1024px) 40vw, 90vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="floaty absolute bottom-0 left-0 aspect-[4/3] w-[48%] overflow-hidden rounded-2xl border-4 border-white-pure bg-paddy-deep shadow-xl">
+                  <Image
+                    src="/images/village/02_rice_paddy_landscape.jpg"
+                    alt="Green paddy fields at sunrise with palm trees and misty hills"
+                    fill
+                    sizes="(min-width: 1024px) 20vw, 40vw"
+                    className="object-cover"
+                  />
+                </div>
               </div>
             </Reveal>
           </div>
@@ -51,38 +97,29 @@ export default function HomePage() {
       </section>
 
       {/* Who we serve — road-sign selector */}
-      <section className="bg-paper py-20 sm:py-28">
+      <section className="bg-paper py-14 sm:py-16 lg:py-20">
         <Container>
-          <Reveal>
-            <h2 className="font-display-section max-w-2xl font-medium text-paddy-deep">
-              Which loan is right for you?
-            </h2>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-text-slate sm:text-lg">
-              Choose who you are, and see the service that fits. All services are subject to eligibility criteria and lending terms.
-            </p>
-          </Reveal>
-          <div className="mt-12">
-            <WhoWeServe />
-          </div>
+          <WhoWeServe
+            title="Which loan is right for you?"
+            subtitle="Choose who you are, and see the service that fits. All services are subject to eligibility criteria and lending terms."
+          />
         </Container>
       </section>
 
       {/* Services */}
-      <section className="bg-white-pure py-20 sm:py-28">
+      <section className="bg-white-pure py-14 sm:py-16 lg:py-20">
         <Container>
           <Reveal>
             <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-              <h2 className="font-display-section max-w-xl font-medium text-paddy-deep">
-                Our services
-              </h2>
+              <h2 className="font-display-section max-w-xl font-medium text-paddy-deep">Our services</h2>
               <SecondaryButton href="/services" showArrow>
                 See all services
               </SecondaryButton>
             </div>
           </Reveal>
-          <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid items-stretch gap-6 md:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-8">
             {services.map((service, i) => (
-              <Reveal key={service.id} delay={(i % 3) * 0.06}>
+              <Reveal key={service.id} delay={(i % 3) * 0.08} className="h-full">
                 <ServiceCard service={service} />
               </Reveal>
             ))}
@@ -90,72 +127,61 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* Branch network — four stops on one road */}
-      <section className="relative overflow-hidden bg-paddy-deep py-20 text-white-pure sm:py-28">
+      <div className="bg-white-pure">
+        <WaveDivider className="text-paddy-deep" />
+      </div>
+
+      {/* Branch network — a tuk-tuk drives the road between four stops */}
+      <section className="relative overflow-hidden bg-paddy-deep pb-6 pt-2 text-white-pure lg:pb-10">
         <Container>
-          <Reveal>
-            <h2 className="font-display-section max-w-xl font-medium">
+          <Reveal className="grid gap-4 lg:grid-cols-12 lg:items-end lg:gap-12">
+            <h2 className="font-display-section font-medium lg:col-span-7">
               Four branches, close to the communities we serve.
             </h2>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-white-pure/80 sm:text-lg">
+            <p className="text-base leading-relaxed text-white-pure/80 sm:text-lg lg:col-span-5">
               Our branch network helps us stay connected with local communities and makes it easier to reach our team.
             </p>
           </Reveal>
-          <div className="relative mt-16">
-            <svg
-              aria-hidden="true"
-              className="absolute left-0 top-[9px] hidden h-4 w-full lg:block"
-              preserveAspectRatio="none"
-              viewBox="0 0 100 2"
-            >
-              <line
-                x1="0" y1="1" x2="100" y2="1"
-                stroke="#D5BC8C" strokeWidth="2" strokeDasharray="8 8"
-                vectorEffect="non-scaling-stroke"
-                className="road-dash"
-              />
-            </svg>
-            <ul className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-              {companyContent.contactDetails.branches.map((b, i) => (
-                <Reveal key={b.name} delay={i * 0.08}>
-                  <li>
-                    <span className="relative z-10 block h-5 w-5 rounded-full border-4 border-gold-champagne bg-paddy-deep" aria-hidden="true" />
-                    <h3 className="mt-5 font-serif text-3xl">{b.name}</h3>
-                    <p className="mt-1 text-lg text-gold-champagne">{b.si}</p>
-                  </li>
-                </Reveal>
-              ))}
-            </ul>
-          </div>
+          <BranchRoad branches={[...contactDetails.branches]} />
         </Container>
       </section>
 
+      <div className="bg-white-pure">
+        <WaveDivider flip className="text-paddy-deep" />
+      </div>
+
       {/* Core values */}
-      <section className="bg-white-pure py-20 sm:py-28">
+      <section className="bg-white-pure pb-14 pt-8 sm:pb-16 lg:pb-20">
         <Container>
-          <div className="grid gap-12 lg:grid-cols-12">
-            <Reveal className="lg:col-span-4">
-              <h2 className="font-display-section font-medium text-paddy-deep">Our core values</h2>
-              <p className="mt-4 text-base leading-relaxed text-text-slate sm:text-lg">
-                Your Financial Partner. Your Growth. Our Commitment.
-              </p>
-            </Reveal>
-            <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-8">
-              {companyContent.values.items.map((v, i) => (
-                <Reveal key={v.id} delay={(i % 2) * 0.06} className="border-t-2 border-leaf/60 pt-4">
-                  <dt className="font-serif text-2xl text-paddy-deep">{v.title}</dt>
-                  <dd className="mt-2 text-base leading-relaxed text-text-slate">{v.description}</dd>
+          <Reveal className="flex flex-col justify-between gap-3 lg:flex-row lg:items-end">
+            <h2 className="font-display-section font-medium text-paddy-deep">Our core values</h2>
+            <p className="text-base text-text-slate sm:text-lg">
+              Your Financial Partner. Your Growth. Our Commitment.
+            </p>
+          </Reveal>
+          <dl className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:mt-10 lg:grid-cols-5">
+            {values.items.map((v, i) => {
+              const Icon = valueIcons[v.id] ?? ShieldCheck;
+              return (
+                <Reveal key={v.id} delay={(i % 5) * 0.07} className={`h-full ${i === values.items.length - 1 ? "col-span-2 lg:col-span-1" : ""}`}>
+                  <div className="group h-full rounded-2xl border border-paddy/15 bg-paper p-4 sm:p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-gold-primary/60 hover:shadow-lg hover:shadow-paddy-deep/10">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-paddy text-white-pure transition-all duration-300 group-hover:rotate-[360deg] group-hover:bg-gold-primary">
+                      <Icon className="h-6 w-6" aria-hidden="true" />
+                    </span>
+                    <dt className="mt-4 font-serif text-lg text-paddy-deep sm:mt-5 sm:text-2xl">{v.title}</dt>
+                    <dd className="mt-2 text-sm leading-relaxed text-text-slate sm:text-base">{v.description}</dd>
+                  </div>
                 </Reveal>
-              ))}
-            </dl>
-          </div>
+              );
+            })}
+          </dl>
         </Container>
       </section>
 
       {/* CTA */}
       <section className="relative overflow-hidden bg-paddy-deep text-white-pure">
         <div className="grid lg:grid-cols-2">
-          <div className="flex flex-col justify-center px-5 py-20 sm:px-12 lg:px-16 xl:px-24">
+          <div className="flex flex-col justify-center px-5 py-14 sm:px-12 lg:px-16 lg:py-16 xl:px-24">
             <h2 className="font-display-section font-medium">Your Financial Partner.</h2>
             <p className="mt-3 text-xl text-gold-champagne">Your Growth. Our Commitment.</p>
             <p className="mt-5 max-w-md text-base leading-relaxed text-white-pure/85">
@@ -166,13 +192,13 @@ export default function HomePage() {
               <SecondaryButton href="/about" theme="dark">About us</SecondaryButton>
             </div>
           </div>
-          <div className="relative min-h-[320px]">
+          <div className="relative min-h-[260px] overflow-hidden">
             <Image
               src="/images/village/06_farming_family.jpg"
               alt="A smiling Sri Lankan family standing together in a green field"
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover"
+              className="object-cover transition-transform duration-[2500ms] ease-out hover:scale-105"
             />
           </div>
         </div>

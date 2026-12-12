@@ -33,9 +33,9 @@ export default function VisionPage() {
       />
 
       {/* Spacious Typographic Vision Canvas */}
-      <section className="bg-white-pure py-24 sm:py-36">
+      <section className="bg-white-pure py-14 sm:py-16 lg:py-20">
         <Container size="narrow">
-          <Reveal className="border-y border-gold-primary/40 py-14 text-center sm:py-20">
+          <Reveal className="border-y border-gold-primary/40 py-10 text-center sm:py-14">
             <p className="text-xs font-medium uppercase tracking-[0.24em] text-gold-primary">
               Our Vision
             </p>
@@ -50,7 +50,7 @@ export default function VisionPage() {
       </section>
 
       {/* Architectural Visual & Supporting Narrative */}
-      <section className="bg-ivory py-24 sm:py-32">
+      <section className="bg-ivory py-14 sm:py-16 lg:py-20">
         <Container>
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-7">

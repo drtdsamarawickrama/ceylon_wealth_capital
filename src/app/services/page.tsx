@@ -28,7 +28,7 @@ export default function ServicesPage() {
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
       />
 
-      <section className="bg-white-pure py-20 sm:py-28">
+      <section className="bg-white-pure py-12 sm:py-16 lg:py-20">
         <Container>
           <SectionHeading
             eyebrow="Services"
