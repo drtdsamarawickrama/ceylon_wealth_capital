@@ -21,7 +21,8 @@ export const servicesData: ServiceItem[] = [
       "Availability is subject to applicable eligibility criteria and lending terms.",
     ],
     category: "Auto",
-    image: "/images/village/13_sri_lanka_countryside.jpg",
+    image: "/images/services/auto-loans-keys.jpg",
+    banner: "/images/banners/auto-loan.jpg",
     published: true,
     seoTitle: "Auto Loans",
     seoDescription:
@@ -40,6 +41,7 @@ export const servicesData: ServiceItem[] = [
     ],
     category: "Micro",
     image: "/images/village/07_local_small_business.jpg",
+    banner: "/images/banners/micro-loan.jpg",
     published: true,
     seoTitle: "Micro Loans",
     seoDescription:
@@ -58,6 +60,7 @@ export const servicesData: ServiceItem[] = [
     ],
     category: "Daily",
     image: "/images/village/11_community_farmers.jpg",
+    banner: "/images/banners/daily-loan.jpg",
     published: true,
     seoTitle: "Daily Loans",
     seoDescription:

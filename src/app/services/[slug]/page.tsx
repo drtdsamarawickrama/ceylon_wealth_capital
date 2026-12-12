@@ -5,6 +5,7 @@ import { ArrowLeft, Check } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { CTASection } from "@/components/sections/CTASection";
 import { Container } from "@/components/ui/Container";
+import Image from "next/image";
 import { ImageComposition } from "@/components/ui/ImageComposition";
 import { PrimaryButton } from "@/components/ui/Buttons";
 import { ServiceCard } from "@/components/cards/ServiceCard";
@@ -63,6 +64,7 @@ export default async function ServiceDetailPage({
   return (
     <>
       <PageHero
+        overlap={Boolean(service.banner)}
         eyebrow={service.category}
         title={service.title}
         description={service.shortDescription}
@@ -73,7 +75,30 @@ export default async function ServiceDetailPage({
         ]}
       />
 
-      <section className="bg-white-pure py-12 sm:py-16 lg:py-20">
+      {service.banner && (
+        <div className="relative z-10 -mt-24 bg-[linear-gradient(to_bottom,transparent_6rem,#fff_6rem)] sm:-mt-28 sm:bg-[linear-gradient(to_bottom,transparent_7rem,#fff_7rem)] lg:-mt-36 lg:bg-[linear-gradient(to_bottom,transparent_9rem,#fff_9rem)]">
+          <Container>
+            <div className="relative aspect-[8/3] w-full overflow-hidden rounded-2xl border border-white-pure/20 bg-grey-light shadow-2xl shadow-navy-onyx/30">
+              <Image
+                src={service.banner}
+                alt={`${service.title} — Ceylon Wealth Capital`}
+                fill
+                priority
+                sizes="(min-width: 1280px) 1200px, 100vw"
+                className="object-cover"
+              />
+            </div>
+          </Container>
+        </div>
+      )}
+
+      <section
+        className={
+          service.banner
+            ? "bg-white-pure pb-12 pt-10 sm:pb-16 lg:pb-20"
+            : "bg-white-pure py-12 sm:py-16 lg:py-20"
+        }
+      >
         <Container>
           <div className="mb-10">
             <Link

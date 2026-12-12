@@ -12,6 +12,8 @@ interface PageHeroProps {
   breadcrumbs: BreadcrumbItem[];
   note?: string;
   compact?: boolean;
+  /** Leaves room at the bottom so a banner can overlap the hero edge. */
+  overlap?: boolean;
 }
 
 export function PageHero({
@@ -21,6 +23,7 @@ export function PageHero({
   breadcrumbs,
   note,
   compact = false,
+  overlap = false,
 }: PageHeroProps) {
   const prefersReducedMotion = useReducedMotion();
 
@@ -36,7 +39,9 @@ export function PageHero({
   return (
     <section
       className={
-        compact
+        overlap
+          ? "relative overflow-hidden bg-navy-onyx pb-28 pt-32 text-white-pure sm:pb-32 sm:pt-36 lg:pb-44 lg:pt-40"
+          : compact
           ? "relative overflow-hidden bg-navy-onyx pb-12 pt-32 text-white-pure sm:pb-14 sm:pt-36"
           : "relative overflow-hidden bg-navy-onyx pb-12 pt-32 text-white-pure sm:pb-14 sm:pt-36 lg:pb-16 lg:pt-40"
       }

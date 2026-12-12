@@ -4,7 +4,7 @@ export const companyContent = {
   name: "Ceylon Wealth Capital (Pvt) Ltd.",
   shortName: "Ceylon Wealth Capital",
   tagline: "Financial Solutions. Brighter Futures.",
-  logoPath: "/images/cwc-logo.png1.webp",
+  logoPath: "/images/cwclogo.jpeg",
 
   hero: {
     eyebrow: "Ceylon Wealth Capital (Pvt) Ltd.",
@@ -24,13 +24,13 @@ export const companyContent = {
         position: "70% center",
       },
       {
-        src: "/images/village/02_rice_paddy_landscape.jpg",
-        alt: "Green paddy fields at sunrise with palm trees and misty hills",
-        position: "center",
+        src: "/images/hero/hero-rice-planting.jpg",
+        alt: "Women planting rice seedlings together in a flooded paddy field",
+        position: "65% center",
       },
       {
-        src: "/images/village/10_rural_reservoir_landscape.jpg",
-        alt: "A village reservoir surrounded by forest and hills",
+        src: "/images/hero/tea.avif",
+        alt: "Terraced tea plantation hills with estate bungalows",
         position: "center",
       },
     ],

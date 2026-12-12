@@ -40,6 +40,8 @@ export interface ServiceItem {
   seoTitle: string;
   seoDescription: string;
   highlights?: string[];
+  /** Optional wide promotional banner (1600x600) shown on the service page and home carousel. */
+  banner?: string;
 }
 
 export interface InsightArticle {

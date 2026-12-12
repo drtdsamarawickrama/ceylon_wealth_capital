@@ -3,6 +3,7 @@ import { Eye, Handshake, MapPin, Scale, ShieldCheck, type LucideIcon } from "luc
 import { HomeHero } from "@/components/sections/HomeHero";
 import { WhoWeServe } from "@/components/sections/WhoWeServe";
 import { BranchRoad } from "@/components/sections/BranchRoad";
+import { BannerCarousel } from "@/components/sections/BannerCarousel";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { Marquee } from "@/components/ui/Marquee";
@@ -127,7 +128,28 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <div className="bg-white-pure">
+      {/* Offers carousel */}
+      <section className="bg-paper py-14 sm:py-16 lg:py-20">
+        <Container>
+          <Reveal className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <h2 className="font-display-section font-medium text-paddy-deep">Apply today</h2>
+            <p className="text-base text-text-slate sm:text-lg">
+              Daily, Micro and Auto Loans, one conversation away.
+            </p>
+          </Reveal>
+          <BannerCarousel
+            slides={services
+              .filter((x) => x.banner)
+              .map((x) => ({
+                src: x.banner as string,
+                alt: `${x.title} — learn more`,
+                href: `/services/${x.slug}`,
+              }))}
+          />
+        </Container>
+      </section>
+
+      <div className="bg-paper">
         <WaveDivider className="text-paddy-deep" />
       </div>
 
