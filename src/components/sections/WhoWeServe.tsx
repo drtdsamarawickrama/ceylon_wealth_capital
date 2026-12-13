@@ -1,19 +1,21 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { siteImages } from "@/content/images";
 
 const people = [
   {
     id: "self-employed",
     en: "Self-employed people",
     si: "ස්වයං රැකියා ඇත්තන්",
-    image: "/images/village/03_sri_lankan_rice_farmer.jpg",
-    alt: "A smiling farmer holding a bundle of ripe rice",
+    pos: "50% 40%",
+    image: siteImages.serveSelfEmployed.src,
+    alt: siteImages.serveSelfEmployed.alt,
     text: "Micro Loans are designed for individuals and self-employed people who need support for personal or business-related requirements.",
     service: { label: "Micro Loans", href: "/services/micro-loans" },
   },
@@ -21,8 +23,9 @@ const people = [
     id: "small-business",
     en: "Small business owners",
     si: "කුඩා ව්‍යාපාරිකයින්",
-    image: "/images/village/07_local_small_business.jpg",
-    alt: "A shopkeeper standing in front of shelves of goods in his village shop",
+    pos: "82% 50%",
+    image: siteImages.serveSmallBusiness.src,
+    alt: siteImages.serveSmallBusiness.alt,
     text: "Whether it is a shop, a stall or a workshop, Micro Loans can support small business owners with business-related requirements.",
     service: { label: "Micro Loans", href: "/services/micro-loans" },
   },
@@ -30,8 +33,9 @@ const people = [
     id: "entrepreneurs",
     en: "Entrepreneurs",
     si: "ව්‍යවසායකයින්",
-    image: "/images/village/09_woman_entrepreneur.jpg",
-    alt: "A woman working on a laptop in her handicraft shop",
+    pos: "40% 45%",
+    image: siteImages.serveEntrepreneur.src,
+    alt: siteImages.serveEntrepreneur.alt,
     text: "Entrepreneurs with short-term financial requirements can look at Daily Loans, subject to the company's lending terms and repayment conditions.",
     service: { label: "Daily Loans", href: "/services/daily-loans" },
   },
@@ -39,8 +43,9 @@ const people = [
     id: "vehicle",
     en: "Vehicle buyers",
     si: "වාහන මිලදී ගන්නන්",
-    image: "/images/village/13_sri_lanka_countryside.jpg",
-    alt: "A red three-wheeler on a country road beside a Sri Lanka signboard",
+    pos: "50% 40%",
+    image: siteImages.serveVehicle.src,
+    alt: siteImages.serveVehicle.alt,
     text: "Auto Loans are intended to help customers meet their vehicle financing requirements and take steps towards vehicle ownership.",
     service: { label: "Auto Loans", href: "/services/auto-loans" },
   },
@@ -107,24 +112,27 @@ export function WhoWeServe({ title, subtitle }: { title: string; subtitle: strin
         className="flex flex-col overflow-hidden rounded-2xl bg-white-pure shadow-md shadow-paddy-deep/10 lg:col-span-7"
       >
         <div className="relative aspect-[4/3] w-full bg-paddy-deep lg:aspect-auto lg:min-h-[320px] lg:flex-1">
-          <AnimatePresence initial={false}>
-            <motion.div
-              key={current.id}
-              className="absolute inset-0"
-              initial={{ opacity: 0, scale: 1.06 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <Image
-                src={current.image}
-                alt={current.alt}
-                fill
-                sizes="(min-width: 1024px) 55vw, 100vw"
-                className="object-cover object-[center_20%]"
-              />
-            </motion.div>
-          </AnimatePresence>
+          {people.map((p) => {
+            const on = p.id === current.id;
+            return (
+              <div
+                key={p.id}
+                aria-hidden={on ? undefined : true}
+                className={`absolute inset-0 transition-all duration-700 ease-out ${
+                  on ? "scale-100 opacity-100" : "scale-[1.05] opacity-0"
+                }`}
+              >
+                <Image
+                  src={p.image}
+                  alt={on ? p.alt : ""}
+                  fill
+                  sizes="(min-width: 1024px) 55vw, 100vw"
+                  className="object-cover"
+                  style={{ objectPosition: p.pos }}
+                />
+              </div>
+            );
+          })}
         </div>
         <div className="flex flex-col gap-5 p-6 sm:p-8">
           <motion.p

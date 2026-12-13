@@ -19,7 +19,7 @@ export function buildPageMetadata({
   title,
   description,
   path = "/",
-  image = "/images/hero/hero-architecture.png",
+  image = "/images/village/og.jpg",
   noIndex = false,
 }: BuildMetadataOptions): Metadata {
   const siteUrl = getSiteUrl();

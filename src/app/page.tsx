@@ -11,6 +11,7 @@ import { WaveDivider } from "@/components/ui/WaveDivider";
 import { PrimaryButton, SecondaryButton } from "@/components/ui/Buttons";
 import { ServiceCard } from "@/components/cards/ServiceCard";
 import { companyContent } from "@/content/company";
+import { siteImages } from "@/content/images";
 import { getPublishedServices } from "@/content/services";
 import { buildPageMetadata } from "@/lib/metadata";
 
@@ -75,8 +76,8 @@ export default function HomePage() {
                 />
                 <div className="relative aspect-[4/5] w-[88%] overflow-hidden rounded-t-[999px] bg-paddy-deep shadow-xl shadow-paddy-deep/20 sm:aspect-[5/6]">
                   <Image
-                    src={homeIntro.image}
-                    alt={homeIntro.imageAlt}
+                    src={siteImages.homeAbout.src}
+                    alt={siteImages.homeAbout.alt}
                     fill
                     sizes="(min-width: 1024px) 40vw, 90vw"
                     className="object-cover"
@@ -84,8 +85,8 @@ export default function HomePage() {
                 </div>
                 <div className="floaty absolute bottom-0 left-0 aspect-[4/3] w-[48%] overflow-hidden rounded-2xl border-4 border-white-pure bg-paddy-deep shadow-xl">
                   <Image
-                    src="/images/village/02_rice_paddy_landscape.jpg"
-                    alt="Green paddy fields at sunrise with palm trees and misty hills"
+                    src={siteImages.homeAboutInset.src}
+                    alt={siteImages.homeAboutInset.alt}
                     fill
                     sizes="(min-width: 1024px) 20vw, 40vw"
                     className="object-cover"
@@ -216,8 +217,8 @@ export default function HomePage() {
           </div>
           <div className="relative min-h-[260px] overflow-hidden">
             <Image
-              src="/images/village/06_farming_family.jpg"
-              alt="A smiling Sri Lankan family standing together in a green field"
+              src={siteImages.ctaFamily.src}
+              alt={siteImages.ctaFamily.alt}
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover transition-transform duration-[2500ms] ease-out hover:scale-105"

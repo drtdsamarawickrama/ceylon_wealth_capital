@@ -1,4 +1,5 @@
 import type { SocialLink, ValueItem } from "@/types";
+import { siteImages } from "./images";
 
 export const companyContent = {
   name: "Ceylon Wealth Capital (Pvt) Ltd.",
@@ -45,8 +46,8 @@ export const companyContent = {
     ],
     ctaLabel: "About Our Company",
     ctaHref: "/about",
-    image: "/images/village/12_planting_seedling.jpg",
-    imageAlt: "Hands holding a young seedling in rich soil",
+    image: siteImages.homeAbout.src,
+    imageAlt: siteImages.homeAbout.alt,
   },
 
   vision: {
@@ -61,8 +62,8 @@ export const companyContent = {
       "We want financial solutions to be within reach of the communities we serve, not distant or difficult to understand.",
       "Our aim is to contribute positively to the progress of individuals, businesses and communities across Sri Lanka.",
     ],
-    image: "/images/village/10_rural_reservoir_landscape.jpg",
-    imageAlt: "A village reservoir surrounded by forest and hills",
+    image: siteImages.vision.src,
+    imageAlt: siteImages.vision.alt,
   },
 
   mission: {
