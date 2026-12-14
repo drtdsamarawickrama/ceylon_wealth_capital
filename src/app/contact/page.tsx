@@ -30,6 +30,7 @@ export default function ContactPage() {
         title="Let's Start a Conversation."
         description="Connect with Ceylon Wealth Capital (Pvt) Ltd. for corporate enquiries and official correspondence."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact Us" }]}
+        backgroundImage="/images/hero/hero-architecture.png"
       />
 
       {/* Dark & Light Split Composition */}

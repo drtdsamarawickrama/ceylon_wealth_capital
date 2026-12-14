@@ -30,6 +30,7 @@ export default function VisionPage() {
           { label: "Our Vision" },
         ]}
         note={vision.statementLabel}
+        backgroundImage="/images/company/vision-horizon.png"
       />
 
       {/* Spacious Typographic Vision Canvas */}

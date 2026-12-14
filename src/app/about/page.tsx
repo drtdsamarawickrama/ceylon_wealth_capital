@@ -26,6 +26,7 @@ export default function AboutPage() {
         title={about.heading}
         description={about.intro}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]}
+        backgroundImage="/images/about/corporate-interior.png"
       />
 
       {/* Who We Are — Asymmetric 12-Column Editorial Profile */}

@@ -28,6 +28,7 @@ export default function OurValuesPage() {
           { label: "Our Values" },
         ]}
         note={values.draftNote}
+        backgroundImage="/images/company/approach-sculpture.png"
       />
 
       {/* Editorial Numbered Values Ledger */}

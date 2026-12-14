@@ -29,6 +29,7 @@ export default function MissionPage() {
           { label: "Our Mission" },
         ]}
         note={mission.statementLabel}
+        backgroundImage="/images/hero/hero-architecture.png"
       />
 
       {/* Structured 12-Column Editorial Mission Split */}

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { Breadcrumb, type BreadcrumbItem } from "@/components/ui/Breadcrumb";
 import { Container } from "@/components/ui/Container";
@@ -14,6 +15,7 @@ interface PageHeroProps {
   compact?: boolean;
   /** Leaves room at the bottom so a banner can overlap the hero edge. */
   overlap?: boolean;
+  backgroundImage?: string;
 }
 
 export function PageHero({
@@ -24,6 +26,7 @@ export function PageHero({
   note,
   compact = false,
   overlap = false,
+  backgroundImage,
 }: PageHeroProps) {
   const prefersReducedMotion = useReducedMotion();
 
@@ -46,9 +49,31 @@ export function PageHero({
           : "relative overflow-hidden bg-navy-onyx pb-12 pt-32 text-white-pure sm:pb-14 sm:pt-36 lg:pb-16 lg:pt-40"
       }
     >
+      {backgroundImage && (
+        <>
+          <Image
+            src={backgroundImage}
+            alt=""
+            aria-hidden="true"
+            fill
+            priority
+            quality={90}
+            sizes="100vw"
+            className="pointer-events-none object-cover object-center opacity-40"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy-onyx via-navy-onyx/85 to-navy-onyx/25"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-onyx via-transparent to-navy-onyx/60"
+          />
+        </>
+      )}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(181,139,67,0.12),transparent_55%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(181,139,67,0.14),transparent_55%)]"
       />
       <div
         aria-hidden="true"
