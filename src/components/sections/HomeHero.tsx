@@ -41,7 +41,7 @@ export function HomeHero() {
   return (
     <section
       ref={sectionRef}
-      className="relative flex min-h-[78vh] items-end overflow-hidden bg-paddy-deep pb-12 pt-40 lg:min-h-[84vh] lg:pb-16 text-white-pure sm:pb-24"
+      className="relative flex min-h-[78vh] items-end overflow-hidden bg-paddy-deep pb-12 pt-32 text-white-pure sm:pb-16 sm:pt-36 lg:min-h-[84vh] lg:pb-16 lg:pt-40"
     >
       <motion.div
         style={reduce ? undefined : { y: imageY }}
@@ -73,7 +73,7 @@ export function HomeHero() {
       />
 
       <Container className="relative z-10">
-        <div className="grid items-end gap-10 lg:grid-cols-12">
+        <div className="grid items-end gap-8 lg:grid-cols-12 lg:gap-10">
         <div className="max-w-3xl lg:col-span-8">
           <motion.h1 {...rise(0.1)} className="font-sinhala-display text-white-pure">
             ගමෙන් ඉදිරියට
@@ -101,7 +101,7 @@ export function HomeHero() {
         </div>
         <motion.aside
           {...rise(0.6)}
-          className="hidden rounded-2xl border border-white-pure/25 bg-white-pure/10 p-5 shadow-2xl backdrop-blur-md lg:col-span-4 lg:block"
+          className="rounded-2xl border border-white-pure/25 bg-white-pure/10 p-4 shadow-2xl backdrop-blur-md sm:p-5 lg:col-span-4"
           aria-label="Our loans"
         >
           <p className="px-2 pb-3 text-xs font-medium uppercase tracking-[0.2em] text-gold-champagne">

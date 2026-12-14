@@ -69,7 +69,7 @@ export default function HomePage() {
             </Reveal>
 
             <Reveal delay={0.1} className="lg:col-span-6">
-              <div className="relative mx-auto w-full max-w-md pb-10 pl-6 sm:max-w-lg lg:max-w-none lg:pl-12">
+              <div className="relative mx-auto w-full max-w-md pb-8 pl-4 sm:max-w-lg sm:pb-10 sm:pl-6 lg:max-w-none lg:pl-12">
                 <div
                   aria-hidden="true"
                   className="absolute right-0 top-6 h-full w-[88%] rounded-t-[999px] border-2 border-gold-champagne"
