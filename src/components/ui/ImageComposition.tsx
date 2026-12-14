@@ -54,16 +54,20 @@ export function ImageComposition({
       transition={{ duration: 0.7, ease: LUXURY_EASE }}
       className={cn("group relative", className)}
     >
-      {/* Offset Architectural Gold Border Frame */}
+      {/* Subtle Layered Architectural Backdrop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-3 -right-3 inset-0 border border-gold-primary/30 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+        className="pointer-events-none absolute -inset-2 rounded-3xl bg-gradient-to-br from-gold-champagne/20 via-transparent to-navy-primary/10 opacity-75 blur-xl transition-opacity duration-700 group-hover:opacity-100"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-3 -right-3 inset-0 rounded-2xl border border-gold-primary/35 transition-transform duration-500 ease-out group-hover:translate-x-1 group-hover:translate-y-1"
       />
 
-      <div className="relative overflow-hidden border border-gold-primary/20 bg-navy-onyx p-2 sm:p-2.5">
+      <div className="relative overflow-hidden rounded-2xl bg-navy-onyx/5 shadow-[0_24px_60px_-15px_rgba(9,41,74,0.22)] ring-1 ring-navy-primary/10">
         <div className={cn("relative w-full overflow-hidden", aspectClasses)}>
           <motion.div
-            style={prefersReducedMotion ? undefined : { y, scale: 1.06 }}
+            style={prefersReducedMotion ? undefined : { y, scale: 1.04 }}
             className="relative h-full w-full"
           >
             <Image
@@ -71,19 +75,16 @@ export function ImageComposition({
               alt={alt}
               fill
               priority={priority}
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 680px"
-              className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+              quality={95}
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 960px"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             />
           </motion.div>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-onyx/25 via-transparent to-transparent"
+            className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-t from-navy-onyx/25 via-transparent to-white-pure/5 ring-1 ring-inset ring-white-pure/20"
           />
         </div>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 right-0 h-10 w-10 border-b-2 border-r-2 border-gold-primary/50"
-        />
       </div>
 
       {caption && (
