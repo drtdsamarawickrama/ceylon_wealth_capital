@@ -15,12 +15,12 @@ export function Footer() {
           <div className="lg:col-span-5">
             <Link
               href="/"
-              className="inline-flex items-center border border-gold-primary/20 bg-white-pure px-4 py-2.5"
+              className="inline-flex items-center py-1"
             >
               <Image
                 src={companyContent.logoPath}
                 alt={companyContent.name}
-                width={170}
+                width={230}
                 height={56}
                 className="h-12 w-auto object-contain"
               />

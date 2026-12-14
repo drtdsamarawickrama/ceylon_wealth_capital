@@ -160,17 +160,12 @@ export function Header({ navItems }: HeaderProps) {
           <Link
             href="/"
             aria-label={`${companyContent.name} — Home`}
-            className={cn(
-              "inline-flex shrink-0 items-center bg-white-pure transition-all duration-300",
-              isScrolled
-                ? "px-1 py-0.5"
-                : "border border-gold-primary/25 px-3 py-1.5 shadow-sm"
-            )}
+            className="inline-flex shrink-0 items-center py-1 transition-all duration-300"
           >
             <Image
-              src={companyContent.logoPath}
+              src={isScrolled ? companyContent.logoNavyPath : companyContent.logoPath}
               alt={companyContent.name}
-              width={160}
+              width={215}
               height={52}
               priority
               className="h-10 w-auto object-contain sm:h-11"

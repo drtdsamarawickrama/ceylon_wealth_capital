@@ -67,12 +67,12 @@ export function MobileNavigation({
             <Link
               href="/"
               onClick={onClose}
-              className="inline-flex items-center bg-white-pure px-2.5 py-1"
+              className="inline-flex items-center py-1"
             >
               <Image
                 src={companyContent.logoPath}
                 alt={companyContent.name}
-                width={130}
+                width={175}
                 height={42}
                 className="h-9 w-auto object-contain"
               />

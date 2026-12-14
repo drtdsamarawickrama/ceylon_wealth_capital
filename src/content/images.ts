@@ -39,7 +39,7 @@ export const siteImages = {
   },
   /** Vision page — landscape, min 1400 x 1000 */
   vision: {
-    src: "/images/village/g_tea_family.jpg",
+    src: "/images/village/g_tea_family.webp",
     alt: "A family standing among terraced tea bushes in the hill country",
   },
   /** Link-preview image (WhatsApp / Facebook) — exactly 1200 x 630 */

@@ -39,13 +39,13 @@ export default function ContactPage() {
             {/* Left 5 Columns — Deep Onyx Navy Corporate Panel */}
             <div className="flex flex-col justify-between border border-gold-primary/25 bg-navy-onyx p-8 text-white-pure sm:p-12 lg:col-span-5">
               <div>
-                <div className="inline-block border border-gold-primary/25 bg-white-pure p-4">
+                <div className="inline-block">
                   <Image
                     src={companyContent.logoPath}
                     alt={companyContent.name}
-                    width={180}
-                    height={60}
-                    className="h-14 w-auto object-contain"
+                    width={230}
+                    height={56}
+                    className="h-12 w-auto object-contain sm:h-14"
                   />
                 </div>
 

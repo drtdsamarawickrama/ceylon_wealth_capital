@@ -103,16 +103,14 @@ export default function AboutPage() {
         <Container>
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <Reveal className="flex justify-center lg:col-span-5 lg:justify-start">
-              <div className="border border-gold-champagne/25 bg-navy-midnight p-6">
-                <div className="border border-gold-primary/20 bg-white-pure p-8">
-                  <Image
-                    src={companyContent.logoPath}
-                    alt={companyContent.name}
-                    width={260}
-                    height={260}
-                    className="h-auto w-52 object-contain sm:w-60"
-                  />
-                </div>
+              <div className="border border-gold-champagne/25 bg-navy-midnight p-8 sm:p-10">
+                <Image
+                  src={companyContent.logoStackedPath}
+                  alt={companyContent.name}
+                  width={260}
+                  height={182}
+                  className="h-auto w-56 object-contain sm:w-64"
+                />
               </div>
             </Reveal>
 
