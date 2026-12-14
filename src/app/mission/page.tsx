@@ -32,10 +32,10 @@ export default function MissionPage() {
       />
 
       {/* Structured 12-Column Editorial Mission Split */}
-      <section className="bg-white-pure py-14 sm:py-16 lg:py-20">
+      <section className="bg-white-pure py-12 sm:py-14 lg:py-16">
         <Container>
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-            <Reveal className="flex flex-col justify-between border border-gold-primary/30 bg-navy-onyx p-9 text-white-pure sm:p-14 lg:col-span-5">
+          <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
+            <Reveal className="flex flex-col justify-between rounded-2xl border border-gold-primary/30 bg-navy-onyx p-8 text-white-pure shadow-[0_20px_50px_-15px_rgba(6,24,43,0.3)] sm:p-10 lg:col-span-5">
               <div>
                 <div className="mb-5 flex items-center gap-3">
                   <span aria-hidden="true" className="h-px w-8 bg-gold-primary" />

@@ -33,16 +33,16 @@ export default function VisionPage() {
       />
 
       {/* Spacious Typographic Vision Canvas */}
-      <section className="bg-white-pure py-14 sm:py-16 lg:py-20">
+      <section className="bg-white-pure py-10 sm:py-12 lg:py-14">
         <Container size="narrow">
-          <Reveal className="border-y border-gold-primary/40 py-10 text-center sm:py-14">
+          <Reveal className="border-y border-gold-primary/40 py-8 text-center sm:py-10">
             <p className="text-xs font-medium uppercase tracking-[0.24em] text-gold-primary">
               Our Vision
             </p>
-            <blockquote className="mt-7 font-serif text-2xl font-medium italic leading-[1.38] text-navy-primary sm:text-4xl lg:text-[2.6rem]">
+            <blockquote className="mt-5 font-serif text-2xl font-medium italic leading-[1.38] text-navy-primary sm:text-4xl lg:text-[2.5rem]">
               &ldquo;{vision.statement}&rdquo;
             </blockquote>
-            <p className="mt-8 text-xs tracking-wide text-text-slate">
+            <p className="mt-6 text-xs tracking-wide text-text-slate">
               {vision.statementLabel}
             </p>
           </Reveal>
@@ -50,9 +50,9 @@ export default function VisionPage() {
       </section>
 
       {/* Architectural Visual & Supporting Narrative */}
-      <section className="bg-ivory py-14 sm:py-16 lg:py-20">
+      <section className="bg-ivory py-12 sm:py-14 lg:py-16">
         <Container>
-          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <Reveal className="lg:col-span-7">
               <ImageComposition
                 src={vision.image}

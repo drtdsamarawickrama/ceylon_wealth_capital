@@ -49,9 +49,9 @@ export default function HomePage() {
       <Marquee items={ticker} />
 
       {/* About intro — arch photo with floating inset */}
-      <section className="overflow-hidden bg-white-pure py-14 sm:py-16 lg:py-20">
+      <section className="overflow-hidden bg-white-pure py-12 sm:py-14 lg:py-16">
         <Container>
-          <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <Reveal className="lg:col-span-6">
               <h2 className="font-display-section font-medium text-paddy-deep">
                 {homeIntro.heading}
@@ -99,7 +99,7 @@ export default function HomePage() {
       </section>
 
       {/* Who we serve — road-sign selector */}
-      <section className="bg-paper py-14 sm:py-16 lg:py-20">
+      <section className="bg-paper py-12 sm:py-14 lg:py-16">
         <Container>
           <WhoWeServe
             title="Which loan is right for you?"
@@ -109,7 +109,7 @@ export default function HomePage() {
       </section>
 
       {/* Services */}
-      <section className="bg-white-pure py-14 sm:py-16 lg:py-20">
+      <section className="bg-white-pure py-12 sm:py-14 lg:py-16">
         <Container>
           <Reveal>
             <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
@@ -130,7 +130,7 @@ export default function HomePage() {
       </section>
 
       {/* Offers carousel */}
-      <section className="bg-paper py-14 sm:py-16 lg:py-20">
+      <section className="bg-paper pb-6 pt-12 sm:pb-8 sm:pt-14 lg:pb-10 lg:pt-16">
         <Container>
           <Reveal className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <h2 className="font-display-section font-medium text-paddy-deep">Apply today</h2>
@@ -174,7 +174,7 @@ export default function HomePage() {
       </div>
 
       {/* Core values */}
-      <section className="bg-white-pure pb-14 pt-8 sm:pb-16 lg:pb-20">
+      <section className="bg-white-pure pb-12 pt-6 sm:pb-14 lg:pb-16">
         <Container>
           <Reveal className="flex flex-col justify-between gap-3 lg:flex-row lg:items-end">
             <h2 className="font-display-section font-medium text-paddy-deep">Our core values</h2>
@@ -182,12 +182,12 @@ export default function HomePage() {
               Your Financial Partner. Your Growth. Our Commitment.
             </p>
           </Reveal>
-          <dl className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:mt-10 lg:grid-cols-5">
+          <dl className="mt-8 grid grid-cols-2 gap-4 sm:gap-5 lg:mt-10 lg:grid-cols-5">
             {values.items.map((v, i) => {
               const Icon = valueIcons[v.id] ?? ShieldCheck;
               return (
                 <Reveal key={v.id} delay={(i % 5) * 0.07} className={`h-full ${i === values.items.length - 1 ? "col-span-2 lg:col-span-1" : ""}`}>
-                  <div className="group h-full rounded-2xl border border-paddy/15 bg-paper p-4 sm:p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-gold-primary/60 hover:shadow-lg hover:shadow-paddy-deep/10">
+                  <div className="group flex h-full flex-col rounded-2xl border border-paddy/15 bg-paper p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-gold-primary/60 hover:shadow-lg hover:shadow-paddy-deep/10">
                     <span className="flex h-12 w-12 items-center justify-center rounded-full bg-paddy text-white-pure transition-all duration-300 group-hover:rotate-[360deg] group-hover:bg-gold-primary">
                       <Icon className="h-6 w-6" aria-hidden="true" />
                     </span>

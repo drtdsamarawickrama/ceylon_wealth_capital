@@ -31,12 +31,12 @@ export default function OurValuesPage() {
       />
 
       {/* Editorial Numbered Values Ledger */}
-      <section className="bg-white-pure py-14 sm:py-16 lg:py-20">
+      <section className="bg-white-pure py-12 sm:py-14 lg:py-16">
         <Container>
           <div className="divide-y divide-grey-light border-y border-grey-light">
             {values.items.map((value, index) => (
               <Reveal key={value.id} delay={index * 0.05}>
-                <div className="grid gap-6 py-11 sm:py-14 lg:grid-cols-12 lg:items-baseline lg:gap-10">
+                <div className="grid gap-4 py-7 sm:py-9 lg:grid-cols-12 lg:items-baseline lg:gap-8">
                   <div className="flex items-baseline gap-6 lg:col-span-4">
                     <span className="font-serif text-2xl text-gold-primary sm:text-3xl">
                       {value.number}
@@ -62,7 +62,7 @@ export default function OurValuesPage() {
             ))}
           </div>
 
-          <div className="mt-16 flex flex-col items-start justify-between gap-6 border border-grey-light bg-ivory p-8 sm:flex-row sm:items-center sm:p-12">
+          <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-2xl border border-grey-light bg-ivory p-7 sm:flex-row sm:items-center sm:p-10">
             <div>
               <h3 className="font-serif text-2xl font-medium text-navy-primary">
                 Continue Exploring

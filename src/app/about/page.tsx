@@ -29,9 +29,9 @@ export default function AboutPage() {
       />
 
       {/* Who We Are — Asymmetric 12-Column Editorial Profile */}
-      <section className="bg-white-pure py-14 sm:py-16 lg:py-20">
+      <section className="bg-white-pure py-12 sm:py-14 lg:py-16">
         <Container>
-          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <Reveal className="lg:col-span-5">
               <SectionHeading
                 eyebrow="Who we are"
@@ -60,15 +60,15 @@ export default function AboutPage() {
       </Container>
 
       {/* Philosophy & Commitment — Asymmetric 5/7 Editorial Split on Warm Ivory */}
-      <section className="bg-ivory py-14 sm:py-16 lg:py-20">
+      <section className="bg-ivory py-12 sm:py-14 lg:py-16">
         <Container>
-          <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
+          <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
             <Reveal className="lg:col-span-5">
               <SectionHeading
                 eyebrow="Branches"
                 title={about.philosophyTitle}
               />
-              <div className="mt-7 space-y-5 text-base leading-relaxed text-text-slate">
+              <div className="mt-6 space-y-4 text-base leading-relaxed text-text-slate">
                 {about.philosophyParagraphs.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
@@ -77,18 +77,18 @@ export default function AboutPage() {
 
             <Reveal
               delay={0.1}
-              className="border-t border-gold-primary/40 pt-8 lg:col-span-7 lg:border-l lg:border-t-0 lg:pl-14 lg:pt-0"
+              className="border-t border-gold-primary/40 pt-8 lg:col-span-7 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0"
             >
               <SectionHeading
                 eyebrow="Commitment"
                 title={about.commitmentTitle}
               />
-              <div className="mt-7 space-y-5 text-base leading-relaxed text-text-slate sm:text-lg">
+              <div className="mt-6 space-y-4 text-base leading-relaxed text-text-slate sm:text-lg">
                 {about.commitmentParagraphs.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
               </div>
-              <div className="mt-10 flex flex-wrap gap-8 pt-2">
+              <div className="mt-8 flex flex-wrap gap-8 pt-1">
                 <TextLinkButton href="/vision">Our Vision</TextLinkButton>
                 <TextLinkButton href="/mission">Our Mission</TextLinkButton>
                 <TextLinkButton href="/our-values">Our Values</TextLinkButton>
@@ -99,11 +99,11 @@ export default function AboutPage() {
       </section>
 
       {/* Brand Identity Showcase — Midnight Navy Plinth */}
-      <section className="bg-navy-onyx py-14 text-white-pure sm:py-16 lg:py-20">
+      <section className="bg-navy-onyx py-12 text-white-pure sm:py-14 lg:py-16">
         <Container>
-          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <Reveal className="flex justify-center lg:col-span-5 lg:justify-start">
-              <div className="border border-gold-champagne/25 bg-navy-midnight p-8 sm:p-10">
+              <div className="rounded-2xl border border-gold-champagne/25 bg-navy-midnight/90 p-8 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.45)] sm:p-10">
                 <Image
                   src={companyContent.logoStackedPath}
                   alt={companyContent.name}
